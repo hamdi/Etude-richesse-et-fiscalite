@@ -1,0 +1,187 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Données d'exemple (la base ESS 2008 d'origine n'est pas dans le dépôt) */
+5          data ess;
+6          input hinctnta TXAUTEF SMDFSLV EARNPEN INSFBEN TXEARN pspwght;
+7          datalines;
+88         ;
+89         run;
+
+NOTE: The data set WORK.ESS has 80 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91         data ess;
+92         set ess;
+93         if hinctnta in (1,2,3) then revenu=1;
+94         if hinctnta in (4,5,6) then revenu=2;
+95         if hinctnta in (7,8) then revenu=3;
+96         if hinctnta in (9,10) then revenu=4;
+97         if TXAUTEF in (0,1,2,3) then Efficacite=1;
+98         if TXAUTEF in (4,5,6) then Efficacite=2;
+99         if TXAUTEF in (7,8,9,10) then Efficacite=3;
+100        if hinctnta in (1,2,3) then revenus=1;
+101        if hinctnta in (9,10) then revenus=2;
+102        attrib Revenu label="Revenu total net du ménage";
+103        attrib SMDFSLV label="Pour une société juste, les différences de niveau de vie doivent être faibles";
+104        attrib EARNPEN label="Les personnes à revenus plus élevés ou plus faibles doivent toucher une pension de retraite plus élevée";
+105        attrib Efficacite label="Efficacité des autorités fiscales";
+106        run;
+
+NOTE: There were 80 observations read from the data set WORK.ESS.
+NOTE: The data set WORK.ESS has 80 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+107
+108
+109
+110        Proc format;
+111        value SMDFSLV
+112        1 = "Fortement d'accord"
+113        2 = "D'accord"
+114        3 = "Neutre"
+115        4 = "En désaccord"
+116        5 = "Fortement en désaccord";
+117        run;
+NOTE: Format SMDFSLV has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+118
+119        Proc format;
+120        value EARNPEN
+121        1 = "Revenus élevés"
+122        2 = "Pension égale"
+123        3 = "Revenus faibles";
+124        run;
+NOTE: Format EARNPEN has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125
+126        Proc format;
+127        value Efficacite
+128        1 = "Inefficace"
+129        2 = "Neutre"
+130        3 = "Efficace";
+131        run;
+NOTE: Format EFFICACITE has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132
+133        Proc format;
+134        value Revenu /* Version à 4 modalités */
+135        1 = "Faible"
+136        2 = "Moyen-faible"
+137        3 = "Moyen-élevé"
+138        4 = "Elevé";
+139        run;
+NOTE: Format REVENU has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+140
+141        Proc format;
+142        value Revenus /* Version à 2 modalités */
+143        1 = "Faible"
+144        2 = "Elevé";
+145        run;
+NOTE: Format REVENUS has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+146
+147        Proc format;
+148        value TXEARN
+149        1 = "Payer la même pourcentage des revenus en taxes"
+150        2 = "Les personnes à hauts revenus paient un pourcentage plus élevés en taxes"
+151        3 = "Payer le même montant de taxes";
+152        run;
+NOTE: Format TXEARN has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+153
+154        Proc format;
+155        value INSFBEN
+156        1 = "Fortement d'accord"
+157        2 = "D'accord"
+158        3 = "Neutre"
+159        4 = "En désaccord"
+160        5 = "Fortement en désaccord";
+161        run;
+NOTE: Format INSFBEN has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+162
+163
+164
+165        data ess;
+166        set ess;
+167        pspwght1=pspwght*1000;
+168        run;
+
+NOTE: There were 80 observations read from the data set WORK.ESS.
+NOTE: The data set WORK.ESS has 80 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+169
+170
+171
+172
+173        proc freq data=ess;
+174        tables SMDFSLV*Revenu /NOROW NOPERCENT NOFREQ CELLCHI2 CHISQ;
+175        WHERE (SMDFSLV ne 8) and (revenu ne .);
+176        ODS OUTPUT crossTabFreqs=chi2;    /* Sauvegarde des résultats dans la table chi2 */
+177        weight pspwght;
+178        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+179        /* Etape 2 : Représentation graphique */
+180        proc sgplot data=chi2;
+181        title "Répartition des opinions sur la redistribution des revenus selon le revenu du ménage";
+182        heatmapparm y=Revenu x=SMDFSLV colorresponse=CellChiSquare;
+183        text y=Revenu x=SMDFSLV text=CellChiSquare / textattrs=(size=11pt);
+184        WHERE (SMDFSLV NE 8) and (revenu ne .);
+185        format SMDFSLV SMDFSLV.
+186        Revenu Revenu.;
+187        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.18 seconds
+      
+
+188
+189
+190

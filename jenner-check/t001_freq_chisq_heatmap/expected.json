@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T11:55:48.523406Z",
+  "_captured_run_id": "r_bb3952233f90422186a08cd26f4dd7de",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ESS has 80 observations and 7 variables.",
+    "NOTE: There were 80 observations read from the data set WORK.ESS.",
+    "NOTE: PROCEDURE SGPLOT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

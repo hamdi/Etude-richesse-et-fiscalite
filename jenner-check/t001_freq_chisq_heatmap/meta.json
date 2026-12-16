@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_freq_chisq_heatmap",
+  "source_file": "Code.sas",
+  "source_blob_sha": "e90747ee600b2a972366df623a4663de68893ad2",
+  "source_commit": "94e8a34281e9a9dc4f14f0730cea4b17d860c8f2",
+  "notes": "PROC FREQ CELLCHI2 weighted table -> ODS OUTPUT -> PROC SGPLOT heatmap of cell chi-square (SMDFSLV x Revenu). Statements copied from Code.sas unchanged; the C:\\Memoire libname read is replaced by an 80-row datalines sample with the same variable names, and the recode/format/pspwght1 steps are included as written."
+}
