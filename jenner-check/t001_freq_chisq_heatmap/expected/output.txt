@@ -1,0 +1,44 @@
+                                                   The Jenner System            11:54 Wednesday, December 16, 2026     1
+
+                                                   The FREQ Procedure
+
+                                               Table of SMDFSLV by revenu
+
+                 SMDFSLV(Pour une société juste, les différences de niveau de vie doivent être faibles)
+                                 revenu(Revenu total net du ménage)
+
+                 Cell Chi-Square|
+                 Col Pct        |       1|       2|       3|       4|  Total
+                 ---------------+--------+--------+--------+--------+
+                              1 | 0.2544 | 0.4201 | 0.6346 | 0.6712 |
+                                |  24.48 |  25.11 |  10.77 |  11.43 |
+                 ---------------+--------+--------+--------+--------+
+                              2 | 2.1235 |  0.505 | 6.4419 | 0.2742 |
+                                |   3.59 |   9.43 |  38.81 |  18.57 |
+                 ---------------+--------+--------+--------+--------+
+                              3 | 1.0856 | 0.0373 |  0.083 | 1.7249 |
+                                |  13.64 |  21.59 |  26.81 |  38.19 |
+                 ---------------+--------+--------+--------+--------+
+                              4 | 0.2442 | 2.3084 | 2.3392 | 0.0168 |
+                                |  12.38 |  26.51 |   0.00 |  14.92 |
+                 ---------------+--------+--------+--------+--------+
+                              5 | 3.8941 | 1.1122 | 0.0481 | 0.6247 |
+                                |  45.91 |  17.36 |  23.60 |  16.89 |
+                 ---------------+--------+--------+--------+--------+
+                 Total           27.6894  34.8197  14.4781   17.708  94.6952
+
+                                       Statistics for Table of SMDFSLV by revenu
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                    12     24.8436    0.0156
+                                 Likelihood Ratio Chi-Square   12     25.3049    0.0134
+                                 Mantel-Haenszel Chi-Square     1      1.2298    0.2674
+                                 Phi Coefficient                       0.5122
+                                 Contingency Coefficient               0.4559
+                                 Cramer's V                            0.2957
+
+            WARNING: 65% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                 Sample Size = 94.6952
+
